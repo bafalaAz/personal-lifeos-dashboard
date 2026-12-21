@@ -1,0 +1,45 @@
+{
+  "name": "lifeos-desktop",
+  "version": "1.0.0",
+  "description": "LifeOS Personal Admin & Wealth Dashboard (Windows, macOS & Linux Desktop)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.lifeos.personal",
+    "productName": "LifeOS",
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      { "from": "../../server.py", "to": "backend/server.py" },
+      { "from": "../../db.py", "to": "backend/db.py" },
+      { "from": "../../auth.py", "to": "backend/auth.py" },
+      { "from": "../../public", "to": "backend/public" }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "../windows/lifeos.ico"
+    },
+    "mac": {
+      "category": "public.app-category.finance",
+      "target": ["dmg", "zip"],
+      "icon": "../macos/LifeOS.icns"
+    },
+    "linux": {
+      "category": "Office",
+      "target": ["AppImage", "deb"],
+      "icon": "icon.png"
+    }
+  }
+}

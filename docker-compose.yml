@@ -1,0 +1,16 @@
+services:
+  lifeos:
+    build: .
+    container_name: lifeos-dashboard
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      - LIFEOS_HOST=0.0.0.0
+      - LIFEOS_PORT=8787
+      - LIFEOS_DATA_DIR=/data
+    volumes:
+      - lifeos_data:/data
+
+volumes:
+  lifeos_data:

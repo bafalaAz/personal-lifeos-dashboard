@@ -1,0 +1,28 @@
+# Cloud Deployment on Fly.io (global HTTPS + persistent SQLite volume for all 5 platforms)
+app = "lifeos-personal-dashboard"
+primary_region = "lax"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  LIFEOS_HOST = "0.0.0.0"
+  LIFEOS_PORT = "8787"
+  LIFEOS_DATA_DIR = "/data"
+
+[mounts]
+  source = "lifeos_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "3s"
+    method = "GET"
+    path = "/health"

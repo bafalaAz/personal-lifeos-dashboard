@@ -1,0 +1,18 @@
+# One-click Cloud Deployment on Render.com (keeps iOS, Android, Windows, Linux & macOS synced 24/7)
+services:
+  - type: web
+    name: lifeos-personal-dashboard
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: LIFEOS_HOST
+        value: 0.0.0.0
+      - key: LIFEOS_PORT
+        value: "8787"
+      - key: LIFEOS_DATA_DIR
+        value: /data
+    disk:
+      name: lifeos-sqlite-data
+      mountPath: /data
+      sizeGB: 1

@@ -1,0 +1,25 @@
+# Local SQLite database & personal data
+data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Build outputs & packaged archives
+dist/
+desktop/macos/LifeOS.app/
+desktop/electron/dist/
+desktop/electron/node_modules/
+
+# Mobile generated projects & dependencies
+mobile/node_modules/
+mobile/www/
+mobile/android/
+mobile/ios/
+
+# General / OS / logs
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*

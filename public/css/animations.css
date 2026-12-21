@@ -1,0 +1,321 @@
+/* ==========================================================================
+   LifeOS Choreography, Keyframes & View Transitions (glassy-dashboard-v58)
+   ========================================================================== */
+
+@keyframes roomIn {
+  0% {
+    opacity: 0.2;
+    transform: scale(1.08);
+    filter: blur(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes shellIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glassFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popCard {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes wordIn {
+  0% {
+    opacity: 0;
+    transform: translateY(70%) rotate(2deg);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes cardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes barGrow {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fillIn {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dashArc {
+  0% {
+    stroke-dashoffset: var(--arc-total, 360);
+  }
+  100% {
+    stroke-dashoffset: var(--arc-offset, 120);
+  }
+}
+
+@keyframes segIn {
+  0% {
+    stroke-dashoffset: var(--seg-total, 314);
+    opacity: 0.25;
+  }
+  100% {
+    stroke-dashoffset: var(--seg-offset, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes lineDraw {
+  0% {
+    stroke-dashoffset: var(--line-len, 900);
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes glowIn {
+  0% {
+    clip-path: circle(0% at 88% 12%);
+    opacity: 0;
+  }
+  100% {
+    clip-path: circle(150% at 88% 12%);
+    opacity: 1;
+  }
+}
+
+@keyframes dockIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(42px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetIn {
+  0% {
+    opacity: 0;
+    transform: translateX(48px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes shRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes paletteIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(35, 161, 91, 0.65);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 7px rgba(35, 161, 91, 0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+/* View Transitions API — Liquid Accent Swatch Spill */
+@keyframes vtSpill {
+  0% {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+  100% {
+    clip-path: circle(155vmax at var(--vt-x) var(--vt-y));
+  }
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: vtSpill 0.72s var(--ease) both;
+  mix-blend-mode: normal;
+  z-index: 9999;
+}
+
+/* Entrance Utility Classes */
+.word {
+  display: inline-block;
+  animation: wordIn 0.8s var(--ease) calc(120ms + var(--wi, 0) * 85ms) both;
+}
+
+.anim-card {
+  animation: cardIn 0.72s var(--ease) calc(var(--base, 140ms) + var(--d, 0ms)) both;
+}
+
+.rv {
+  animation: rise 0.65s var(--ease) calc(var(--base, 180ms) + var(--r, 0) * 55ms) both;
+}
+
+.main-stage.settled .rv {
+  animation: rise 0.42s var(--ease) calc(var(--r, 0) * 28ms) both;
+}
+
+.main-stage.settled .anim-card {
+  animation: cardIn 0.48s var(--ease) calc(var(--d, 0ms) * 0.45) both;
+}
+
+.pop-in {
+  animation: popIn 0.65s var(--spring) var(--pd, 80ms) both;
+}
+
+.bar-grow {
+  transform-origin: bottom center;
+  animation: barGrow 0.82s var(--ease) calc(220ms + var(--bi, 0) * 55ms) both;
+}
+
+.fill-in {
+  transform-origin: left center;
+  animation: fillIn 0.85s var(--ease) calc(240ms + var(--fi, 0) * 65ms) both;
+}
+
+.glow-in {
+  animation: glowIn 0.95s var(--ease) 180ms both;
+}
+
+.shake {
+  animation: shake 0.42s var(--ease);
+}
+
+/* Suppress re-running entrance animations during in-view micro-updates */
+.main-stage.no-enter .anim-card,
+.main-stage.no-enter .rv,
+.main-stage.no-enter .word,
+.main-stage.no-enter .bar-grow,
+.main-stage.no-enter .fill-in,
+.main-stage.no-enter .glow-in {
+  animation: none !important;
+}
+
+/* Reduced Motion Mode */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
