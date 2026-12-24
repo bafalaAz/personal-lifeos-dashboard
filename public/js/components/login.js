@@ -1,6 +1,6 @@
 /** Sunlit Glassmorphism Login & Sign-Up Screen */
 
-import { api, getServerUrl, setServerUrl } from "../api.js";
+import { api, getServerUrl, isLocalBrowserMode, setServerUrl } from "../api.js";
 import { icon } from "../icons.js";
 import { esc, showToast } from "../utils.js";
 
@@ -100,7 +100,11 @@ export function renderLoginScreen(container, onSuccess) {
             <div class="login-hint-box">
               <div>
                 Starter demo: <code>admin</code> / <code>lifeos2026</code><br/>
-                <span style="font-size:11px;opacity:0.8">Or create your own private blank account above.</span>
+                <span style="font-size:11px;opacity:0.8">${
+                  isLocalBrowserMode()
+                    ? "Saved privately in this browser — or create your own blank account above."
+                    : "Or create your own private blank account above."
+                }</span>
               </div>
               <button type="button" class="fill-demo-btn" id="fill-demo">Auto-fill</button>
             </div>`
@@ -165,7 +169,14 @@ export function renderLoginScreen(container, onSuccess) {
     container.querySelector("#save-server-url")?.addEventListener("click", () => {
       const val = container.querySelector("#auth-server-url")?.value || "";
       setServerUrl(val);
-      showToast(val.trim() ? `Server set to ${val.trim()}` : "Using local server", "success");
+      showToast(
+        val.trim()
+          ? `Server set to ${val.trim()}`
+          : isLocalBrowserMode()
+            ? "Using browser-local mode"
+            : "Using local server",
+        "success"
+      );
     });
 
     const form = container.querySelector("#auth-form");

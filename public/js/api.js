@@ -1,7 +1,29 @@
-/** REST API Client for Personal LifeOS Backend (Same-Origin + Capacitor Mobile / Remote Server) */
+/** REST API Client for Personal LifeOS Backend (Python Server + Static Browser-Local Fallback) */
+
+import { handleLocalRequest } from "./local-backend.js";
 
 const SERVER_URL_KEY = "lifeos_server_url";
 const TOKEN_KEY = "lifeos_session_token";
+
+// null = auto-detect, 'server' = Python REST backend, 'local' = browser localStorage engine
+let resolvedBackendMode = null;
+
+function isKnownStaticHost() {
+  try {
+    const { protocol, hostname } = window.location;
+    if (protocol === "file:") return true;
+    return hostname.endsWith(".github.io") || hostname === "github.io";
+  } catch (_) {
+    return false;
+  }
+}
+
+export function isLocalBrowserMode() {
+  if (getServerUrl()) return false;
+  if (resolvedBackendMode === "local") return true;
+  if (resolvedBackendMode === "server") return false;
+  return isKnownStaticHost();
+}
 
 export function getServerUrl() {
   try {
@@ -16,6 +38,7 @@ export function setServerUrl(url) {
     const clean = String(url || "").trim().replace(/\/+$/, "");
     if (clean) localStorage.setItem(SERVER_URL_KEY, clean);
     else localStorage.removeItem(SERVER_URL_KEY);
+    resolvedBackendMode = null;
   } catch (_) {}
 }
 
@@ -36,6 +59,12 @@ function getStoredToken() {
 
 async function request(url, options = {}) {
   const base = getServerUrl();
+
+  if (!base && (resolvedBackendMode === "local" || (resolvedBackendMode === null && isKnownStaticHost()))) {
+    resolvedBackendMode = "local";
+    return handleLocalRequest(url, options);
+  }
+
   const fullUrl = base ? `${base}${url}` : url;
   const token = getStoredToken();
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
@@ -49,7 +78,29 @@ async function request(url, options = {}) {
   if (opts.body && typeof opts.body !== "string") {
     opts.body = JSON.stringify(opts.body);
   }
-  const res = await fetch(fullUrl, opts);
+
+  let res;
+  try {
+    res = await fetch(fullUrl, opts);
+  } catch (netErr) {
+    if (!base && resolvedBackendMode === null) {
+      resolvedBackendMode = "local";
+      return handleLocalRequest(url, options);
+    }
+    throw netErr;
+  }
+
+  const ctype = (res.headers.get("content-type") || "").toLowerCase();
+  const isJson = ctype.includes("application/json");
+  if (!base && resolvedBackendMode === null && (!isJson || res.status === 404 || res.status === 405 || res.status === 501)) {
+    resolvedBackendMode = "local";
+    return handleLocalRequest(url, options);
+  }
+
+  if (!base && resolvedBackendMode === null) {
+    resolvedBackendMode = "server";
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.error || `Request failed (${res.status})`);

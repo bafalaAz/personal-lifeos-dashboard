@@ -1,5 +1,6 @@
 /** Workspace Settings, Liquid Theme Swatches, Zoom, Glass Aura & Login Security */
 
+import { isLocalBrowserMode } from "../../api.js";
 import { icon } from "../../icons.js";
 import { renderQRCodeSVG } from "../../qr.js";
 import { esc } from "../../utils.js";
@@ -202,7 +203,7 @@ export function renderSettingsView(state) {
         <article class="card anim-card" style="--d:240ms">
           <div class="card-head" style="margin-bottom:6px">
             <div>
-              <h3 class="card-title">Local SQLite Workspace Data</h3>
+              <h3 class="card-title">${isLocalBrowserMode() ? "Browser-Local Workspace Data" : "Local SQLite Workspace Data"}</h3>
               <div class="card-sub">${esc(counts)}</div>
             </div>
           </div>
@@ -225,7 +226,7 @@ export function renderSettingsView(state) {
           ${(() => {
             const dev = state.deviceInfo || {};
             const activeTab = state.ui.platformTab || "ios";
-            const connectUrl = dev.lan_urls?.[0] || window.location.origin;
+            const connectUrl = dev.lan_urls?.[0] || window.location.href.split("#")[0];
             const lanReady = Boolean(dev.lan_enabled);
             const tabs = [
               { id: "ios", label: "iOS" },

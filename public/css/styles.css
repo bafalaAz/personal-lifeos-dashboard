@@ -35,7 +35,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: url('/assets/backdrop-sunlit.jpg') center 64% / cover no-repeat;
+  background: url('../assets/backdrop-sunlit.jpg') center 64% / cover no-repeat;
   animation: roomIn 1.6s var(--ease) both;
   will-change: transform, filter;
 }

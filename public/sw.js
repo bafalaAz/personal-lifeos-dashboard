@@ -1,15 +1,15 @@
 /* LifeOS Progressive Web App Service Worker (Android, iOS, Desktop) */
-const CACHE_NAME = "lifeos-shell-v2";
+const CACHE_NAME = "lifeos-shell-v3";
 const SHELL_ASSETS = [
-  "/",
-  "/index.html",
-  "/manifest.json",
-  "/css/tokens.css",
-  "/css/animations.css",
-  "/css/styles.css",
-  "/assets/backdrop-sunlit.jpg",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png"
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./css/tokens.css",
+  "./css/animations.css",
+  "./css/styles.css",
+  "./assets/backdrop-sunlit.jpg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -31,7 +31,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   // Always hit network directly for API & health endpoints
-  if (url.pathname.startsWith("/api/") || url.pathname === "/health" || event.request.method !== "GET") {
+  if (url.pathname.includes("/api/") || url.pathname.endsWith("/health") || event.request.method !== "GET") {
     return;
   }
 
@@ -44,6 +44,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((hit) => hit || caches.match("/index.html")))
+      .catch(() => caches.match(event.request).then((hit) => hit || caches.match("./index.html")))
   );
 });
